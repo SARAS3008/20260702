@@ -1,0 +1,107 @@
+{
+  "version": "2.1",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "ReadImage",
+      "position": {
+        "x": 120,
+        "y": 160
+      },
+      "params": {
+        "image_path": "samples/input.jpg"
+      },
+      "collapsed": false,
+      "color": "blue"
+    },
+    {
+      "id": "n2",
+      "type": "YoloInfer",
+      "position": {
+        "x": 460,
+        "y": 140
+      },
+      "params": {
+        "model_path": "models/uploads/best.pt",
+        "task": "auto",
+        "confidence": 0.25,
+        "iou": 0.45,
+        "imgsz": 640,
+        "max_det": 300,
+        "max_results": 100,
+        "class_filter": "",
+        "include_geometry": "YES",
+        "max_geometry_points": 200,
+        "output_mode": "ANNOTATED",
+        "device": "",
+        "class_indices": ""
+      },
+      "collapsed": false,
+      "color": "purple"
+    },
+    {
+      "id": "n3",
+      "type": "Display",
+      "position": {
+        "x": 830,
+        "y": 140
+      },
+      "params": {},
+      "collapsed": false,
+      "color": "green"
+    },
+    {
+      "id": "n4",
+      "type": "LogicConstant",
+      "position": {
+        "x": 460,
+        "y": 520
+      },
+      "params": {
+        "value_type": "NUMBER",
+        "value": "0"
+      },
+      "collapsed": false,
+      "color": "yellow"
+    },
+    {
+      "id": "n5",
+      "type": "LogicCompare",
+      "position": {
+        "x": 830,
+        "y": 440
+      },
+      "params": {
+        "operator": "GT"
+      },
+      "collapsed": false,
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "source": "n2",
+      "target": "n3",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "source": "n2",
+      "target": "n5",
+      "sourceHandle": "count",
+      "targetHandle": "a"
+    },
+    {
+      "source": "n4",
+      "target": "n5",
+      "sourceHandle": "out",
+      "targetHandle": "b"
+    }
+  ]
+}

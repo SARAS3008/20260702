@@ -1,0 +1,73 @@
+{
+  "version": "2.2",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "LogicConstant",
+      "position": {"x": 320, "y": 220},
+      "params": {"value_type": "NUMBER", "value": "12"},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n2",
+      "type": "LogicConstant",
+      "position": {"x": 320, "y": 600},
+      "params": {"value_type": "NUMBER", "value": "10"},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n3",
+      "type": "LogicCompare",
+      "position": {"x": 760, "y": 320},
+      "params": {"operator": "GT"},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n4",
+      "type": "LogicConstant",
+      "position": {"x": 760, "y": 760},
+      "params": {"value_type": "TEXT", "value": "亮度合格"},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n5",
+      "type": "LogicConstant",
+      "position": {"x": 760, "y": 1080},
+      "params": {"value_type": "TEXT", "value": "亮度不合格"},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n6",
+      "type": "LogicIfElse",
+      "position": {"x": 1240, "y": 500},
+      "params": {},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n7",
+      "type": "LogicForLoop",
+      "position": {"x": 1240, "y": 980},
+      "params": {
+        "initial_value": 0,
+        "iterations": 5,
+        "update_operation": "ADD",
+        "step": 2
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    }
+  ],
+  "edges": [
+    {"id": "e1", "source": "n1", "sourceHandle": "out", "target": "n3", "targetHandle": "a"},
+    {"id": "e2", "source": "n2", "sourceHandle": "out", "target": "n3", "targetHandle": "b"},
+    {"id": "e3", "source": "n3", "sourceHandle": "out", "target": "n6", "targetHandle": "condition"},
+    {"id": "e4", "source": "n4", "sourceHandle": "out", "target": "n6", "targetHandle": "true_value"},
+    {"id": "e5", "source": "n5", "sourceHandle": "out", "target": "n6", "targetHandle": "false_value"}
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "version": "2.1",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "BatchReadImages",
+      "position": {
+        "x": 120,
+        "y": 180
+      },
+      "params": {
+        "folder_path": "samples/batch",
+        "recursive": "YES",
+        "extensions": ".jpg,.jpeg,.png,.bmp,.tif,.tiff,.webp",
+        "max_images": 0,
+        "continue_on_error": "YES"
+      },
+      "collapsed": false,
+      "color": "blue"
+    },
+    {
+      "id": "n2",
+      "type": "YoloInfer",
+      "position": {
+        "x": 470,
+        "y": 160
+      },
+      "params": {
+        "model_path": "models/uploads/best.pt",
+        "task": "auto",
+        "confidence": 0.25,
+        "iou": 0.45,
+        "imgsz": 640,
+        "max_det": 300,
+        "max_results": 100,
+        "class_filter": "",
+        "include_geometry": "YES",
+        "max_geometry_points": 200,
+        "output_mode": "ANNOTATED",
+        "device": "",
+        "class_indices": ""
+      },
+      "collapsed": false,
+      "color": "purple"
+    },
+    {
+      "id": "n3",
+      "type": "SaveBatchResults",
+      "position": {
+        "x": 860,
+        "y": 180
+      },
+      "params": {
+        "output_dir": "batch_outputs/yolo",
+        "save_images": "YES",
+        "image_format": "SOURCE",
+        "filename_suffix": "_yolo",
+        "preserve_structure": "YES",
+        "write_csv": "YES",
+        "csv_filename": "yolo_results.csv"
+      },
+      "collapsed": false,
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "source": "n2",
+      "target": "n3",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    }
+  ]
+}

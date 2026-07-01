@@ -1,0 +1,91 @@
+{
+  "version": "2.1",
+  "nodes": [
+    {
+      "id": "read_image",
+      "type": "ReadImage",
+      "position": { "x": 80, "y": 180 },
+      "params": { "image_path": "examples/images/bus.jpg" },
+      "collapsed": false,
+      "color": "blue"
+    },
+    {
+      "id": "yolo_detect",
+      "type": "YoloInfer",
+      "position": { "x": 390, "y": 120 },
+      "params": {
+        "model_path": "yolov8n.pt",
+        "task": "detect",
+        "confidence": 0.35,
+        "iou": 0.45,
+        "imgsz": 640,
+        "max_det": 50,
+        "max_results": 50,
+        "class_indices": "0,1,8",
+        "class_filter": "",
+        "include_geometry": "YES",
+        "max_geometry_points": 200,
+        "output_mode": "ANNOTATED",
+        "device": ""
+      },
+      "collapsed": false,
+      "color": "purple"
+    },
+    {
+      "id": "select_per_class",
+      "type": "YoloSelectTopDetections",
+      "position": { "x": 760, "y": 120 },
+      "params": {
+        "selection_mode": "PER_CLASS_BEST",
+        "class_indices": "0,1,8",
+        "min_confidence": 0.35,
+        "top_k": 3,
+        "sort_by": "CONFIDENCE_DESC",
+        "require_exact_count": "NO"
+      },
+      "collapsed": false,
+      "color": "orange"
+    },
+    {
+      "id": "display_combined_mask",
+      "type": "Display",
+      "position": { "x": 1150, "y": 60 },
+      "params": {},
+      "collapsed": false,
+      "color": "green"
+    },
+    {
+      "id": "display_mask1",
+      "type": "Display",
+      "position": { "x": 1150, "y": 290 },
+      "params": {},
+      "collapsed": false,
+      "color": "green"
+    },
+    {
+      "id": "display_mask2",
+      "type": "Display",
+      "position": { "x": 1150, "y": 520 },
+      "params": {},
+      "collapsed": false,
+      "color": "green"
+    },
+    {
+      "id": "display_mask3",
+      "type": "Display",
+      "position": { "x": 1150, "y": 750 },
+      "params": {},
+      "collapsed": false,
+      "color": "green"
+    }
+  ],
+  "edges": [
+    { "source": "read_image", "target": "yolo_detect", "sourceHandle": "out", "targetHandle": "in" },
+    { "source": "yolo_detect", "target": "select_per_class", "sourceHandle": "detections", "targetHandle": "detections" },
+    { "source": "read_image", "target": "select_per_class", "sourceHandle": "out", "targetHandle": "image" },
+    { "source": "select_per_class", "target": "display_combined_mask", "sourceHandle": "mask", "targetHandle": "in" },
+    { "source": "select_per_class", "target": "display_mask1", "sourceHandle": "mask1", "targetHandle": "in" },
+    { "source": "select_per_class", "target": "display_mask2", "sourceHandle": "mask2", "targetHandle": "in" },
+    { "source": "select_per_class", "target": "display_mask3", "sourceHandle": "mask3", "targetHandle": "in" }
+  ]
+}

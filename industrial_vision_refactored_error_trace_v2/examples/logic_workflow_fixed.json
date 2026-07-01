@@ -1,0 +1,141 @@
+{
+  "version": "2.1",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "ReadImage",
+      "position": {
+        "x": 380,
+        "y": 250
+      },
+      "params": {
+        "image_path": "C:\\Users\\admin\\Pictures\\微信图片_20260615211418_4_6.jpg"
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n2",
+      "type": "ColorConvert",
+      "position": {
+        "x": 790,
+        "y": 250
+      },
+      "params": {
+        "mode": "GRAY"
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n3",
+      "type": "GaussianBlur",
+      "position": {
+        "x": 1200,
+        "y": 250
+      },
+      "params": {
+        "ksize": 5,
+        "sigma": 0
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n4",
+      "type": "Canny",
+      "position": {
+        "x": 1610,
+        "y": 250
+      },
+      "params": {
+        "threshold1": 50,
+        "threshold2": 150
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n6",
+      "type": "MeanBrightness",
+      "position": {
+        "x": 2087,
+        "y": 263
+      },
+      "params": {},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n7",
+      "type": "LogicCompare",
+      "position": {
+        "x": 2772,
+        "y": 85
+      },
+      "params": {
+        "operator": "GT"
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n8",
+      "type": "LogicConstant",
+      "position": {
+        "x": 2425,
+        "y": 519
+      },
+      "params": {
+        "value_type": "NUMBER",
+        "value": "4"
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "sourceHandle": "out",
+      "target": "n2",
+      "targetHandle": "in"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "sourceHandle": "out",
+      "target": "n3",
+      "targetHandle": "in"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "sourceHandle": "out",
+      "target": "n4",
+      "targetHandle": "in"
+    },
+    {
+      "id": "e1782405978773_7b08c",
+      "source": "n4",
+      "sourceHandle": "out",
+      "target": "n6",
+      "targetHandle": "in"
+    },
+    {
+      "id": "e1782406026249_775bf",
+      "source": "n6",
+      "sourceHandle": "mean_brightness",
+      "target": "n7",
+      "targetHandle": "a"
+    },
+    {
+      "id": "e1782406043947_7259e",
+      "source": "n8",
+      "sourceHandle": "out",
+      "target": "n7",
+      "targetHandle": "b"
+    }
+  ]
+}
